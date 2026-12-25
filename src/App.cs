@@ -161,8 +161,8 @@ namespace AhmedFC
 
             void B(string t, Action a, Color? c = null, Color? bg = null)
             {
-                var b = UI.Btn(t, a, c, 23, bg);
-                b.CustomMinimumSize = new Vector2(0, 50);
+                var b = UI.Btn(t, a, c, 21, bg);
+                b.CustomMinimumSize = new Vector2(0, 46);
                 b.SizeFlagsHorizontal = SizeFlags.ExpandFill;
                 v.AddChild(b);
             }

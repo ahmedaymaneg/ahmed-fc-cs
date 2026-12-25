@@ -53,9 +53,9 @@ namespace AhmedFC
             b.AddThemeColorOverride("font_color", bg.HasValue ? White : Ink);
             b.AddThemeColorOverride("font_hover_color", bg.HasValue ? Gold : Ink);
             b.AddThemeColorOverride("font_pressed_color", White);
-            b.AddThemeStyleboxOverride("normal", Box(bg ?? a, bg ?? a, 2, 16, 12));
-            b.AddThemeStyleboxOverride("hover", Box(bg ?? a.Lightened(0.12f), White, 2, 16, 12));
-            b.AddThemeStyleboxOverride("pressed", Box(bg ?? a.Darkened(0.15f), White, 2, 16, 12));
+            b.AddThemeStyleboxOverride("normal", Box(bg ?? a, bg ?? a, 2, 14, 6));
+            b.AddThemeStyleboxOverride("hover", Box(bg ?? a.Lightened(0.12f), White, 2, 14, 6));
+            b.AddThemeStyleboxOverride("pressed", Box(bg ?? a.Darkened(0.15f), White, 2, 14, 6));
             b.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
             if (cb != null) b.Pressed += cb;
             return b;
