@@ -107,7 +107,7 @@ jobs:
           JAVA_HOME: ${{ env.JDK }}
           GODOT_ANDROID_KEYSTORE_RELEASE_PATH: ${{ github.workspace }}/release.keystore
           GODOT_ANDROID_KEYSTORE_RELEASE_USER: ahmedfc
-          GODOT_ANDROID_KEYSTORE_RELEASE_PASS: ahmedfc123
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ahmedfc123
         run: |
           set -e
           mkdir -p build
