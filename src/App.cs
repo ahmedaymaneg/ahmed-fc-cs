@@ -172,7 +172,9 @@ namespace AhmedFC
             B("الإعدادات", () => Go(Scr.Settings), UI.White, UI.Navy2);
             B("عن اللعبة", () => Go(Scr.About), UI.White, UI.Navy2);
             v.AddChild(UI.Lbl("الإصدار 1.0", 15, new Color(1, 1, 1, 0.45f)));
-            Full(v, 300, 20, 300, 10);
+            var cc = new CenterContainer();
+            cc.AddChild(v);
+            Full(cc, 300, 0, 300, 0);
         }
 
         // ---------- quick match ----------
@@ -424,10 +426,11 @@ namespace AhmedFC
         void BuildResultPanel()
         {
             var sim = _view.S;
-            var c = Full(new CenterContainer());
+            var c = new CenterContainer();
             var v = UI.Col(10);
             v.CustomMinimumSize = new Vector2(600, 0);
             c.AddChild(v);
+            Full(c);
             v.AddChild(UI.Lbl("نهاية المباراة", 32, UI.Gold));
             v.AddChild(UI.Lbl($"{sim.TeamA.Ar}   {sim.Score[0]} - {sim.Score[1]}   {sim.TeamB.Ar}", 34, UI.White));
             string scorers = "";
@@ -754,10 +757,11 @@ namespace AhmedFC
         // ---------- about ----------
         void BuildAbout()
         {
-            var c = Full(new CenterContainer());
+            var c = new CenterContainer();
             var v = UI.Col(12);
             v.CustomMinimumSize = new Vector2(560, 0);
             c.AddChild(v);
+            Full(c);
             v.AddChild(UI.Lbl("AHMED FC", 60, UI.Gold));
             v.AddChild(UI.Lbl("أحمد أيمن", 30, UI.White));
             v.AddChild(UI.Spacer(8));
