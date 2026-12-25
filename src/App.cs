@@ -42,6 +42,7 @@ namespace AhmedFC
         public override void _Ready()
         {
             UI.Init();
+            Sfx.SetOn(Sound);
             LayoutDirection = LayoutDirectionEnum.Rtl;
             Pin(this);
             _bg = new Backdrop();
@@ -441,6 +442,13 @@ namespace AhmedFC
             foreach (var s in sim.Scorers) scorers += $"{s.Name} {s.Minute}'   ";
             if (scorers.Length > 0) v.AddChild(UI.Lbl(scorers, 17, new Color(0.85f, 0.9f, 1f, 0.9f)));
 
+            var mine = sim.Players.FindAll(p => p.Team == 0);
+            if (mine.Count > 0)
+            {
+                mine.Sort((x, y) => y.Rating.CompareTo(x.Rating));
+                var best = mine[0];
+                v.AddChild(UI.Lbl($"أفضل لاعب: {best.Name} ({best.Rating:F1})", 18, UI.Gold));
+            }
             float pa = 100 * sim.Stats.Poss[0] / MathF.Max(1, sim.Stats.Poss[0] + sim.Stats.Poss[1]);
             var row = UI.Row(26);
             row.AddChild(UI.Lbl($"الاستحواذ {pa:F0}% - {100 - pa:F0}%", 19, UI.White));
@@ -797,6 +805,15 @@ namespace AhmedFC
                 case "settings": Go(Scr.Settings); break;
                 case "about": Go(Scr.About); break;
                 case "match": _pickA = 0; _pickB = 1; StartQuickMatch(); break;
+                case "result":
+                {
+                    var s2 = new Sim(new MatchConfig { Length = 120f, Difficulty = Diff, TeamA = _teamA, TeamB = _teamB }) { UserActive = false, CtrlId = -1 };
+                    int g = 0;
+                    while (s2.State != MatchState.FullTime && g < 60 * 60 * 4) { s2.Step(1f / 60f); s2.Events.Clear(); g++; }
+                    _lastSim = s2;
+                    Go(Scr.Result);
+                    break;
+                }
                 default: Go(Scr.Title); break;
             }
         }
