@@ -36,3 +36,9 @@ Also needed: JDK 17 for gradle (runner default JDK 25 breaks Gradle 8.11).
 - Screens: title fits now (verify), quick/squad/tour/career/history/settings/about verified by screenshot; match screen + touch pad + pause/subs/result not yet screenshotted.
 - Polish: quick-screen chips are a bit narrow ("دقيقتان" clipped), header/subtitle spacing.
 - Then: final CI run, download APK, report to parent with the file.
+
+## Current state (commit 267b6d4)
+Screens verified by screenshot: title, quick match, tournament (4 groups), result, match (pitch + players + touch pad).
+Fixed: missing `case Scr.Match` in Build (match screen was blank), duplicate AddChild(_page), result screen null sim, Arabic group letters.
+Added: Android back button, no mouse-from-touch emulation, best-player line on result, closer camera.
+Pending verification: squad / career / history / settings / about / pause+subs panels on a real device.
