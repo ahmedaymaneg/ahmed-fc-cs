@@ -72,17 +72,12 @@ jobs:
         run: |
           set -e
           TPL=~/.local/share/godot/export_templates/4.7.2.stable.mono
-          "$GODOT" --headless --path . --install-android-build-template || true
-          if [ ! -f android/build/.build_version ]; then
-            echo "flag did not install the template, doing it by hand"
-            rm -rf android
-            mkdir -p android/build
-            unzip -q "$TPL/android_source.zip" -d android/build
-            touch android/.gdignore
-            printf '4.7.2.stable' > android/build/.build_version
-          fi
-          echo "--- marker ---"
-          cat android/build/.build_version; echo
+          rm -rf android
+          mkdir -p android/build
+          unzip -q "$TPL/android_source.zip" -d android/build
+          touch android/.gdignore
+          printf '4.7.2.stable' > android/.build_version
+          echo "marker: $(cat android/.build_version)"
           test -f android/build/build.gradle && echo "build.gradle OK"
 
       - name: Build C# assemblies

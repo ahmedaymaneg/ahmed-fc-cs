@@ -7,7 +7,7 @@ namespace AhmedFC
     public class Team
     {
         public string Id, Ar, En, Short, Form;
-        public Color C1, C2, Text, Gk;
+        public Color C1, C2, Text, Gk, Gk2 = Color.FromHtml("0b1736");
         public int Str;
     }
 
