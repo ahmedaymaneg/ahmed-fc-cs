@@ -1,0 +1,6 @@
+.godot/
+bin/
+obj/
+build/
+*.apk
+shot*.png

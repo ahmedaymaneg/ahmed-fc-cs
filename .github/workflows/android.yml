@@ -1,0 +1,89 @@
+name: Build AHMED FC (C#)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install Godot .NET and export templates
+        run: |
+          set -e
+          cd "$RUNNER_TEMP"
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_mono_linux_x86_64.zip"
+          unzip -q godot.zip
+          echo "GODOT=$RUNNER_TEMP/Godot_v4.3-stable_mono_linux_x86_64/Godot_v4.3-stable_mono_linux.x86_64" >> $GITHUB_ENV
+          curl -sSL -o templates.tpz "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_mono_export_templates.tpz"
+          mkdir -p ~/.local/share/godot/export_templates
+          unzip -q templates.tpz -d "$RUNNER_TEMP/tpl"
+          mv "$RUNNER_TEMP/tpl/templates" ~/.local/share/godot/export_templates/4.3.stable.mono
+          ls ~/.local/share/godot/export_templates/4.3.stable.mono | head
+
+      - name: Install .NET Android workload
+        run: |
+          dotnet workload install android --skip-sign-check || dotnet workload install android
+          dotnet workload list
+
+      - name: Configure Godot editor settings (SDK, JDK, keystore)
+        run: |
+          set -e
+          mkdir -p ~/.config/godot
+          keytool -genkeypair -v -keystore "$HOME/debug.keystore" -storepass android -alias androiddebugkey \
+            -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" >/dev/null 2>&1
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "using SDK $SDK"
+          {
+            echo '[gd_resource type="EditorSettings" format=3]'
+            echo ''
+            echo '[resource]'
+            echo "export/android/android_sdk_path = \"$SDK\""
+            echo "export/android/java_sdk_path = \"$JAVA_HOME\""
+            echo "export/android/debug_keystore = \"$HOME/debug.keystore\""
+            echo 'export/android/debug_keystore_user = "androiddebugkey"'
+            echo 'export/android/debug_keystore_pass = "android"'
+            echo 'export/android/force_system_user = false'
+          } > ~/.config/godot/editor_settings-4.3.tres
+          cat ~/.config/godot/editor_settings-4.3.tres
+
+      - name: Import project
+        run: |
+          "$GODOT" --headless --path . --import || true
+          ls -la .godot 2>/dev/null | head
+
+      - name: Build C# assemblies
+        run: dotnet build -c Release
+
+      - name: Export APK
+        run: |
+          set -e
+          mkdir -p build
+          "$GODOT" --headless --path . --export-debug "Android" build/AHMED-FC.apk
+          ls -l build/AHMED-FC.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AHMED-FC-apk
+          path: build/AHMED-FC.apk
+          if-no-files-found: error
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.${{ github.run_number }}
+          name: AHMED FC C# v0.1.${{ github.run_number }}
+          body: "AHMED FC — C# build"
+          files: build/AHMED-FC.apk
+          make_latest: true
