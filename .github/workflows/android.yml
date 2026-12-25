@@ -15,9 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '8.0.x'
 
       - name: Install Godot .NET and export templates
         run: |
@@ -32,9 +29,17 @@ jobs:
           mv "$RUNNER_TEMP/tpl/templates" ~/.local/share/godot/export_templates/4.7.2.stable.mono
           ls ~/.local/share/godot/export_templates/4.7.2.stable.mono | head
 
-      - name: Install .NET Android workload
+      - name: Install .NET 8 SDK and Android workload
         run: |
-          dotnet workload install android --skip-sign-check || dotnet workload install android
+          set -e
+          curl -sSL -o dotnet-install.sh https://dot.net/v1/dotnet-install.sh
+          bash dotnet-install.sh --channel 8.0 --install-dir "$HOME/.dotnet" --no-path
+          echo "DOTNET_ROOT=$HOME/.dotnet" >> $GITHUB_ENV
+          echo "$HOME/.dotnet" >> $GITHUB_PATH
+          export DOTNET_ROOT="$HOME/.dotnet"
+          export PATH="$HOME/.dotnet:$PATH"
+          dotnet --version
+          dotnet workload install android --skip-sign-check
           dotnet workload list
 
       - name: Configure Godot editor settings (SDK, JDK, keystore)
@@ -81,7 +86,7 @@ jobs:
         run: |
           set -e
           mkdir -p build
-          "$GODOT" --headless --path . --export-debug "Android" build/AHMED-FC.apk
+          "$GODOT" --headless --verbose --path . --export-debug "Android" build/AHMED-FC.apk 2>&1 | tail -60
           ls -l build/AHMED-FC.apk
 
       - uses: actions/upload-artifact@v4
