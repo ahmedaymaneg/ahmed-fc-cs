@@ -76,7 +76,7 @@ jobs:
           mkdir -p android/build
           unzip -q "$TPL/android_source.zip" -d android/build
           touch android/.gdignore
-          printf '4.7.2.stable' > android/.build_version
+          printf '4.7.2.stable.mono' > android/.build_version
           echo "marker: $(cat android/.build_version)"
           test -f android/build/build.gradle && echo "build.gradle OK"
 
