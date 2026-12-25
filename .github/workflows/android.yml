@@ -63,6 +63,16 @@ jobs:
           "$GODOT" --headless --path . --import || true
           ls -la .godot 2>/dev/null | head
 
+      - name: Install Android build template
+        run: |
+          set -e
+          TPL=~/.local/share/godot/export_templates/4.3.stable.mono
+          ls "$TPL" | head -20
+          mkdir -p android
+          unzip -q "$TPL/android_source.zip" -d android
+          ls android
+          ls android/build | head
+
       - name: Build C# assemblies
         run: dotnet build -c Release
 
