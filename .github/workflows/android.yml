@@ -33,7 +33,7 @@ jobs:
         run: |
           set -e
           curl -sSL -o dotnet-install.sh https://dot.net/v1/dotnet-install.sh
-          bash dotnet-install.sh --channel 8.0 --install-dir "$HOME/.dotnet" --no-path
+          bash dotnet-install.sh --channel 9.0 --install-dir "$HOME/.dotnet" --no-path
           echo "DOTNET_ROOT=$HOME/.dotnet" >> $GITHUB_ENV
           echo "$HOME/.dotnet" >> $GITHUB_PATH
           export DOTNET_ROOT="$HOME/.dotnet"
