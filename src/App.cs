@@ -235,7 +235,10 @@ namespace AhmedFC
         {
             int ti = Data.IndexOf(_squadTeam);
             var t = Data.Teams[ti];
-            var root = Frame("التشكيل", t.Ar + "  ·  " + t.Form);
+            var root = Frame("التشكيل");
+            var fsub = UI.Lbl(t.Ar + "   " + t.Form, 19, new Color(0.8f, 0.86f, 1f, 0.9f));
+            fsub.TextDirection = Control.TextDirection.Ltr;
+            root.AddChild(fsub);
             var sq = Data.Squad(ti);
             var cols = UI.Row(26);
             cols.SizeFlagsVertical = SizeFlags.ExpandFill;
@@ -711,11 +714,13 @@ namespace AhmedFC
         {
             var root = Frame("الإعدادات");
             var row1 = UI.Row(10);
+            row1.AddChild(UI.Spacer(0));
             row1.AddChild(UI.Lbl("الصوت", 20, UI.White, false));
             row1.AddChild(UI.Chip(Sound ? "مفتوح" : "مغلق", true, () => { Sound = !Sound; Sfx.SetOn(Sound); Save(); Go(Scr.Settings); }, null, 18, 120));
             root.AddChild(row1);
 
             var row2 = UI.Row(10);
+            row2.AddChild(UI.Spacer(0));
             row2.AddChild(UI.Lbl("حجم الأزرار", 20, UI.White, false));
             float[] sizes = { 0.85f, 1f, 1.18f };
             string[] names = { "صغير", "متوسط", "كبير" };
@@ -727,12 +732,14 @@ namespace AhmedFC
             root.AddChild(row2);
 
             var row3 = UI.Row(10);
+            row3.AddChild(UI.Spacer(0));
             row3.AddChild(UI.Lbl("اليد", 20, UI.White, false));
             row3.AddChild(UI.Chip("يمين", !LeftHand, () => { LeftHand = false; Save(); Go(Scr.Settings); }, null, 18, 110));
             row3.AddChild(UI.Chip("شمال", LeftHand, () => { LeftHand = true; Save(); Go(Scr.Settings); }, null, 18, 110));
             root.AddChild(row3);
 
             var row4 = UI.Row(10);
+            row4.AddChild(UI.Spacer(0));
             row4.AddChild(UI.Lbl("الصعوبة", 20, UI.White, false));
             foreach (var k in new[] { "easy", "normal", "hard" })
             {
@@ -742,6 +749,7 @@ namespace AhmedFC
             root.AddChild(row4);
 
             var row5 = UI.Row(10);
+            row5.AddChild(UI.Spacer(0));
             row5.AddChild(UI.Lbl("مدة المباراة", 20, UI.White, false));
             string[] lens = { "دقيقتان", "٤ دقائق", "٦ دقائق" };
             for (int i = 0; i < 3; i++)
@@ -752,6 +760,7 @@ namespace AhmedFC
             root.AddChild(row5);
 
             var row6 = UI.Row(10);
+            row6.AddChild(UI.Spacer(0));
             row6.AddChild(UI.Lbl("الفريق", 20, UI.White, false));
             for (int i = 0; i < Data.Teams.Length; i++)
             {
