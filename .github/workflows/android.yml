@@ -86,7 +86,11 @@ jobs:
           test -f android/build/build.gradle && echo "build.gradle OK"
 
       - name: Build C# assemblies
-        run: dotnet build -c Release
+        run: |
+          set -e
+          ls -l AhmedFC.sln AhmedFC.csproj
+          dotnet build -c Release
+          dotnet build -c ExportRelease
 
       - name: Export APK
         env:
@@ -94,8 +98,24 @@ jobs:
         run: |
           set -e
           mkdir -p build
-          "$GODOT" --headless --verbose --path . --export-debug "Android" build/AHMED-FC.apk 2>&1 | tail -60
+          set +e
+          "$GODOT" --headless --verbose --path . --export-debug "Android" build/AHMED-FC.apk > export.log 2>&1
+          rc=$?
+          set -e
+          echo "export rc=$rc"
+          echo "----- head -----"
+          head -100 export.log
+          echo "----- mono/dotnet lines -----"
+          grep -inE "mono|dotnet|c#|assembl" export.log | head -40 || true
+          echo "----- errors -----"
+          grep -inE "error|fail" export.log | head -40 || true
+          echo "----- tail -----"
+          tail -30 export.log
+          test $rc -eq 0
           ls -l build/AHMED-FC.apk
+          echo "----- dotnet payload check -----"
+          unzip -l build/AHMED-FC.apk | grep -iE "libmono|libmonodroid|\.dll|assembl" | head -20 || true
+          unzip -l build/AHMED-FC.apk | grep -qiE "libmono|libmonodroid|\.dll|assembl" || { echo "APK HAS NO .NET PAYLOAD"; exit 1; }
 
       - uses: actions/upload-artifact@v4
         with:
