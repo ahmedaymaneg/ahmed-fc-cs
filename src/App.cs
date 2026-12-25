@@ -785,8 +785,16 @@ namespace AhmedFC
             v.AddChild(UI.Btn("رجوع", () => Go(Scr.Title), UI.White, 22, UI.Navy2));
         }
 
+        void Back()
+        {
+            if (_scr == Scr.Match) TogglePause();
+            else if (_scr == Scr.Title) GetTree().Quit();
+            else Go(Scr.Title);
+        }
+
         public override void _Notification(int what)
         {
+            if (what == 1007) { Back(); return; }   // Android back button
             if (what == (int)NotificationResized)
             {
                 Pin(this);
