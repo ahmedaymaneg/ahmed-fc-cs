@@ -15,3 +15,13 @@ Remaining:
 1. Fix the export: the last CI run showed two configuration errors — the "C#/.NET experimental" line plus "ETC2/ASTC texture compression is required". Added textures/vram_compression/import_etc2_astc=true to project.godot; re-run CI to confirm the APK builds.
 2. Game presentation: MatchView (Godot _Draw port of the pitch, players, ball, HUD, touch controls, camera, replay), UI screens in Arabic RTL with the Cairo font, procedural audio (AudioStreamGenerator), save/load with ConfigFile.
 3. Local verification screenshots at 900x414 landscape, then deliver the APK to main.
+
+## CI status (updated)
+APK export chain now reaches gradle. Fixed in order: ETC2/ASTC import setting, android build template extraction into res://android/build,
+version marker at res://android/.build_version with content "4.7.2.stable.mono", JDK 17 for gradle (the runner's default JDK 25 breaks Gradle 8.11).
+Latest run: waiting on the JDK-17 fix. If gradle succeeds, the APK lands in the release.
+
+## Local state
+- `dotnet build` (net8.0) works; xvfb run renders the match (see shot.png).
+- MatchView: pitch, stripes, lines, goals, players (kit, shorts, head, chevron, number, shadow), ball with trail and spin, scoreboard, goal banner, replay recording.
+- Still to do: touch controls (joystick + 5 buttons), match pause/full-time panels, menus (title, quick, squad, tournament groups, career, history, settings, about) with Arabic RTL, and wiring Main to drive them.
