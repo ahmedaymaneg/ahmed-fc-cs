@@ -150,18 +150,19 @@ namespace AhmedFC
         // ---------- title ----------
         void BuildTitle()
         {
-            var v = UI.Col(12);
+            var v = UI.Col(8);
             ((VBoxContainer)v).Alignment = BoxContainer.AlignmentMode.Center;
 
-            var logo = UI.Lbl("AHMED FC", 80, UI.Gold);
+            var logo = UI.Lbl("AHMED FC", 62, UI.Gold);
             v.AddChild(logo);
-            v.AddChild(UI.Lbl("أحمد أيمن", 32, UI.White));
-            v.AddChild(UI.Lbl("لعبة كرة قدم عربية — بطولة ومسيرة", 19, new Color(0.75f, 0.83f, 1f, 0.85f)));
-            v.AddChild(UI.Spacer(14));
+            v.AddChild(UI.Lbl("أحمد أيمن", 28, UI.White));
+            v.AddChild(UI.Lbl("لعبة كرة قدم عربية — بطولة ومسيرة", 17, new Color(0.75f, 0.83f, 1f, 0.85f)));
+            v.AddChild(UI.Spacer(6));
 
             void B(string t, Action a, Color? c = null, Color? bg = null)
             {
-                var b = UI.Btn(t, a, c, 25, bg);
+                var b = UI.Btn(t, a, c, 23, bg);
+                b.CustomMinimumSize = new Vector2(0, 50);
                 b.SizeFlagsHorizontal = SizeFlags.ExpandFill;
                 v.AddChild(b);
             }
@@ -171,7 +172,6 @@ namespace AhmedFC
             B("السجل", () => Go(Scr.History), UI.White, UI.Navy2);
             B("الإعدادات", () => Go(Scr.Settings), UI.White, UI.Navy2);
             B("عن اللعبة", () => Go(Scr.About), UI.White, UI.Navy2);
-            v.AddChild(UI.Lbl("الإصدار 1.0", 15, new Color(1, 1, 1, 0.45f)));
             var cc = new CenterContainer();
             cc.AddChild(v);
             Full(cc, 300, 0, 300, 0);
