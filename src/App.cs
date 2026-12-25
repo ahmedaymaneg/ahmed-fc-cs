@@ -51,7 +51,6 @@ namespace AhmedFC
             AddChild(_page);
             Pin(_page);
             _page.LayoutDirection = LayoutDirectionEnum.Rtl;
-            AddChild(_page);
             Load();
             Go(Scr.Title);
             GD.Print($"APP ready size {Size} page {_page.Size} kids {_page.GetChildCount()} vp {GetViewportRect().Size}");
@@ -136,6 +135,7 @@ namespace AhmedFC
                 case Scr.Settings: BuildSettings(); break;
                 case Scr.About: BuildAbout(); break;
                 case Scr.Result: BuildResultPanel(); break;
+                case Scr.Match: BuildMatch(); break;
             }
         }
 
@@ -208,14 +208,14 @@ namespace AhmedFC
             foreach (var k in new[] { "easy", "normal", "hard" })
             {
                 string key = k;
-                row.AddChild(UI.Chip(Data.Diff[k].Ar, Diff == k, () => { Diff = key; Go(Scr.Quick); }, null, 19, 110));
+                row.AddChild(UI.Chip(Data.Diff[k].Ar, Diff == k, () => { Diff = key; Go(Scr.Quick); }, null, 19, 120));
             }
             row.AddChild(UI.Spacer(0)); row.AddChild(UI.Lbl("مدة المباراة:", 20, UI.White, false));
             string[] lens = { "دقيقتان", "٤ دقائق", "٦ دقائق" };
             for (int i = 0; i < Data.Lengths.Length; i++)
             {
                 int li = i;
-                row.AddChild(UI.Chip(lens[i], LenIdx == i, () => { LenIdx = li; Go(Scr.Quick); }, null, 19, 110));
+                row.AddChild(UI.Chip(lens[i], LenIdx == i, () => { LenIdx = li; Go(Scr.Quick); }, null, 19, 132));
             }
             root.AddChild(row);
 
@@ -405,9 +405,12 @@ namespace AhmedFC
             h.AddChild(right);
         }
 
+        Sim _lastSim;
+
         void ShowResult()
         {
             var sim = _view.S;
+            _lastSim = sim;
             string line = $"{sim.TeamA.Short} {sim.Score[0]} - {sim.Score[1]} {sim.TeamB.Short}";
             HistoryLog.Insert(0, line);
             if (HistoryLog.Count > 40) HistoryLog.RemoveAt(HistoryLog.Count - 1);
@@ -425,7 +428,8 @@ namespace AhmedFC
 
         void BuildResultPanel()
         {
-            var sim = _view.S;
+            var sim = _lastSim;
+            if (sim == null) { Go(Scr.Title); return; }
             var c = new CenterContainer();
             var v = UI.Col(10);
             v.CustomMinimumSize = new Vector2(600, 0);

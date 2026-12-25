@@ -120,7 +120,7 @@ namespace AhmedFC
         void UpdateCamera(float dt)
         {
             if (S == null) return;
-            float target = _vp.X / 58f;
+            float target = MathF.Max(_vp.X / 46f, _vp.Y / 27f);
             _zoom = Mathf.Lerp(_zoom, target, Mathf.Min(1, dt * 4));
             var owner = S.BallOwner >= 0 ? S.Players[S.BallOwner] : null;
             var focus = owner != null ? owner.Pos2 + owner.Vel * 0.35f : S.Ball + S.BallVel * 0.22f;
