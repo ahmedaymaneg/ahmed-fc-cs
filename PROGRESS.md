@@ -25,3 +25,14 @@ Latest run: waiting on the JDK-17 fix. If gradle succeeds, the APK lands in the 
 - `dotnet build` (net8.0) works; xvfb run renders the match (see shot.png).
 - MatchView: pitch, stripes, lines, goals, players (kit, shorts, head, chevron, number, shadow), ball with trail and spin, scoreboard, goal banner, replay recording.
 - Still to do: touch controls (joystick + 5 buttons), match pause/full-time panels, menus (title, quick, squad, tournament groups, career, history, settings, about) with Arabic RTL, and wiring Main to drive them.
+
+## MILESTONE: real .NET APK built (run 51784993007, commit 689832a5)
+APK 97 MB, arm64, contains lib/arm64-v8a/libmonosgen-2.0.so + assets/.godot/mono/publish/arm64/AhmedFC.dll + GodotSharp.dll.
+Root cause of the earlier "standard" (no C#) APK: GodotTools' export plugin returns the "dotnet" feature only when
+File.Exists(ProjectSlnPath) -> AhmedFC.sln was missing. Adding the .sln (Debug/Release/ExportDebug/ExportRelease) fixed it.
+Also needed: JDK 17 for gradle (runner default JDK 25 breaks Gradle 8.11).
+
+## Remaining work
+- Screens: title fits now (verify), quick/squad/tour/career/history/settings/about verified by screenshot; match screen + touch pad + pause/subs/result not yet screenshotted.
+- Polish: quick-screen chips are a bit narrow ("دقيقتان" clipped), header/subtitle spacing.
+- Then: final CI run, download APK, report to parent with the file.
