@@ -594,7 +594,8 @@ namespace AhmedFC
                 for (int g = 0; g < 4; g++)
                 {
                     var v = UI.Col(2);
-                    v.AddChild(UI.Lbl($"المجموعة {(char)('أ' + g)}", 20, UI.Gold));
+                    string[] gn = { "أ", "ب", "ج", "د" };
+                    v.AddChild(UI.Lbl($"المجموعة {gn[g]}", 20, UI.Gold));
                     foreach (var row in TourTable(g))
                     {
                         var t = Data.TeamById(row.id);
