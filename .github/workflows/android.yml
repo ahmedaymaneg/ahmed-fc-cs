@@ -67,15 +67,12 @@ jobs:
         run: |
           set -e
           TPL=~/.local/share/godot/export_templates/4.3.stable.mono
-          unzip -l "$TPL/android_source.zip" | head -25
-          rm -rf android android_tmp
-          mkdir -p android_tmp android
-          unzip -q "$TPL/android_source.zip" -d android_tmp
-          if [ -d android_tmp/build ]; then cp -r android_tmp/. android/; else cp -r android_tmp/*/. android/; fi
+          rm -rf android
+          mkdir -p android/build
+          unzip -q "$TPL/android_source.zip" -d android/build
           touch android/.gdignore
-          echo "--- android dir ---"
-          find android -maxdepth 2 | head -30
           test -f android/build/build.gradle && echo "build.gradle OK"
+          ls android/build | head
 
       - name: Build C# assemblies
         run: dotnet build -c Release
